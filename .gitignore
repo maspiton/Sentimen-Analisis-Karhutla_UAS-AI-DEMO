@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pt
+*.safetensors
+*.zip
+analisis-sentimen-karhutla-2026.ipynb
+results/.virtual_documents/
+results/__results___files/
+results/kaggle_torch_constraints.txt
+results/sample_audit_key.csv
+results/sample_audit_manual.csv
+results/oof_errors.csv
+results/oof_predictions.csv
+results/test_errors.csv
+results/dataset_final_karhutla.csv

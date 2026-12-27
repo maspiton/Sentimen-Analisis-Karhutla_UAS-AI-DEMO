@@ -1,0 +1,5 @@
+topic_label,n_sebelum,neg_pct_sebelum,n_sesudah,neg_pct_sesudah,delta_neg_pp,ci95_delta_low,ci95_delta_high,odds_ratio,uji_2x2,p_raw,p_3kelas_chi2,p_adj_holm,sig
+"Topik 1: kabupaten, pemadaman, hektare, desa",478,50.42,72,70.83,20.41,8.23,30.67,2.39,Chi2,0.0012121895983505748,0.000516,0.004848758393402299,**
+"Topik 8: presiden prabowo, rapat terbatas, langkah, jakarta",15,46.67,14,64.29,17.62,-16.88,46.82,2.06,Chi2,0.340404941439322,0.219957,1.0,ns
+"Topik 2: helikopter, modifikasi cuaca, bnpb, dry ice",33,45.45,95,51.58,6.13,-13.18,24.55,1.28,Chi2,0.5443897979698874,0.000864,1.0,ns
+"Topik 0: malaysia, perusahaan, prabowo, papua",83,84.34,770,83.12,-1.22,-8.1,8.42,0.91,Chi2,0.777326105198413,0.74213,1.0,ns

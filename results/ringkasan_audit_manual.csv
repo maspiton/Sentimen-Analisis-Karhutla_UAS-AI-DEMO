@@ -1,0 +1,4 @@
+﻿perbandingan,n,agreement_pct,cohen_kappa,macro_f1,weighted_f1
+InSet vs Manusia,145,44.83,0.172,0.4503,0.4467
+IndoBERT vs Manusia,145,57.24,0.359,0.5655,0.5604
+InSet vs IndoBERT (sampel),145,57.93,0.371,0.5752,0.5748

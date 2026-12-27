@@ -1,0 +1,12 @@
+topic_label,sebelum,sesudah,total,selisih_sesudah_min_sebelum,status
+"Topik 0: malaysia, perusahaan, prabowo, papua",83,770,853,687,keduanya
+"Topik 1: kabupaten, pemadaman, hektare, desa",478,72,550,-406,keduanya
+Outlier / Lainnya,211,264,475,53,outlier
+"Topik 2: helikopter, modifikasi cuaca, bnpb, dry ice",33,95,128,62,keduanya
+"Topik 3: kekeringan, fenomena, musim kemarau, suhu",73,9,82,-64,keduanya
+"Topik 5: rakyat, menghirup udara, bersih, gagal",6,37,43,31,keduanya
+"Topik 4: penerbangan bandara, jarak, jadwal penerbangan, bandara syamsudin",5,37,42,32,keduanya
+"Topik 8: presiden prabowo, rapat terbatas, langkah, jakarta",15,14,29,-1,keduanya
+"Topik 6: panas hotspot, provinsi, tingkat kepercayaan, kering",20,8,28,-12,keduanya
+"Topik 7: bahasa, singapura, uang, pns",4,24,28,20,keduanya
+"Topik 9: dosa, bersih, saudara saudara, menghirup udara",6,21,27,15,keduanya

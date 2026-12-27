@@ -1,0 +1,11 @@
+{
+  "best_epoch": 4,
+  "best_fold": 4,
+  "val_macro_f1": 0.5397673314339981,
+  "MODEL_NAME": "indobenchmark/indobert-base-p1",
+  "MAX_LEN": 256,
+  "CLASS_WEIGHT_POWER": 0.25,
+  "CLASS_WEIGHT_MODE": "mild",
+  "SELECT_BEST_BY": "val_macro_f1",
+  "TRUNCATION_STRATEGY": "head_tail"
+}
