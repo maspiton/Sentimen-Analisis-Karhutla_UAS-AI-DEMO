@@ -87,6 +87,40 @@ def text_file(name):
 def model_metadata():
     return json.loads((MODEL_DIR / "metadata.json").read_text(encoding="utf8"))
 
+def prepare_bertopic_html(source):
+    """Patch only the embedded document; preserve all original Plotly scripts/data."""
+    patch = r"""
+<style>
+html, body { margin: 0; padding: 8px 0; background: #FFFFFF; display: flex; justify-content: center; overflow-x: auto; }
+.plotly-graph-div { flex: 0 0 auto; }
+</style>
+<script>
+(function () {
+  function fitPlot() {
+    var plots = document.querySelectorAll('.plotly-graph-div');
+    if (!window.Plotly || !plots.length) return false;
+    plots.forEach(function (gd) {
+      var update = { 'margin.l': 180, 'margin.r': 28, 'width': Math.max(1000, window.innerWidth - 24) };
+      Object.keys(gd.layout || {}).forEach(function (key) {
+        if (/^yaxis\d*$/.test(key)) update[key + '.automargin'] = true;
+      });
+      window.Plotly.relayout(gd, update);
+      window.Plotly.Plots.resize(gd);
+    });
+    return true;
+  }
+  function waitForPlot(attempt) {
+    if (fitPlot() || attempt > 40) return;
+    window.setTimeout(function () { waitForPlot(attempt + 1); }, 100);
+  }
+  window.addEventListener('DOMContentLoaded', function () { waitForPlot(0); });
+  window.addEventListener('resize', fitPlot);
+}());
+</script>
+"""
+    marker = "</body>"
+    return source.replace(marker, patch + marker, 1) if marker in source else source + patch
+
 @st.cache_resource
 def resources(model_url=None, hf_repo_id=None):
     return (build_model(MODEL_DIR, model_url=model_url, hf_repo_id=hf_repo_id), load_lexicon(RESULTS_DIR / "positive.tsv", 1), load_lexicon(RESULTS_DIR / "negative.tsv", -1))
@@ -210,8 +244,9 @@ with t2:
     with st.expander("Visualisasi BERTopic"):
         chart_path = RESULTS_DIR / "bertopic_barchart.html"
         if chart_path.is_file():
-            # components.html renders the Plotly <script> tags in an iframe with JavaScript enabled.
-            components.html(text_file("bertopic_barchart.html"), height=650, scrolling=True)
+            # Keep the original Plotly scripts and inject only responsive layout adjustments.
+            chart_html = prepare_bertopic_html(text_file("bertopic_barchart.html"))
+            components.html(chart_html, height=840, scrolling=True)
         else:
             st.info("Visualisasi BERTopic belum tersedia.")
     st.subheader("Visualisasi evaluasi")
