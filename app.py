@@ -6,6 +6,7 @@ import html
 import json
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 from pipeline_utils import LABELS, load_lexicon, build_model, predict, inset_score
 
@@ -206,10 +207,15 @@ with t2:
         display_table(topics[topics.Topic == -1].rename(columns={"Topic":"Topik", "Count":"Jumlah dokumen", "Name":"Nama", "Representation":"Representasi"}))
     period = csv("ringkasan_topik_periode.csv")
     display_table(period.rename(columns={"topic_label":"Topik", "sebelum":"Sebelum", "sesudah":"Sesudah", "total":"Total", "selisih_sesudah_min_sebelum":"Delta sesudah − sebelum", "status":"Status"}))
-    with st.expander("Visualisasi BERTopic — buka saat diperlukan"):
-        st.html(text_file("bertopic_barchart.html"), unsafe_allow_javascript=True)
+    with st.expander("Visualisasi BERTopic"):
+        chart_path = RESULTS_DIR / "bertopic_barchart.html"
+        if chart_path.is_file():
+            # components.html renders the Plotly <script> tags in an iframe with JavaScript enabled.
+            components.html(text_file("bertopic_barchart.html"), height=650, scrolling=True)
+        else:
+            st.info("Visualisasi BERTopic belum tersedia.")
     st.subheader("Visualisasi evaluasi")
-    captions = {"audit_manual_confusion_matrix.png":"Confusion matrix audit manual", "indobert_confusion_matrix.png":"Confusion matrix IndoBERT", "indobert_learning_curve.png":"Kurva pembelajaran IndoBERT", "plot_agregat_sentimen.png":"Agregat sentimen per periode", "plot_sentimen_per_topik.png":"Sentimen berdasarkan topik"}
+    captions = {"audit_manual_confusion_matrix.png":"Confusion matrix audit manual", "indobert_confusion_matrix.png":"Confusion matrix IndoBERT", "indobert_learning_curve.png":"Kurva pembelajaran IndoBERT", "plot_agregat_sentimen.png":"Agregat sentimen per periode", "plot_sentimen_per_topik.png":"Sentimen berdasarkan topik", "sentiment_keep_core_comparison.png":"Perbandingan sentimen inti karhutla (InSet vs IndoBERT OOF)"}
     imgs = [p for p in RESULTS_DIR.glob("*.png") if p.name in captions or p.name.startswith("sentiment_keep_core_")]
     for row in range(0, len(imgs), 2):
         cols = st.columns(2)
@@ -221,6 +227,15 @@ with t2:
     limit = search_cols[1].selectbox("Baris", [10, 20, 30, 50], index=0)
     data = csv("dataset_hasil_indobert_karhutla.csv")
     view = data[data.text.astype(str).str.contains(query, case=False, na=False)] if query else data
+    if not query:
+        # Dataset tidak memiliki penanda keep_core/is_core; urutkan default secara transparan
+        # berdasarkan sinyal domain dan confidence, tanpa menghapus atau mengubah CSV.
+        domain_pattern = r"karhutla|asap|kabut|malaysia|singapura|bmkg"
+        domain_hits = view["text"].astype(str).str.count(domain_pattern, flags=2)
+        confidence = pd.to_numeric(view["confidence_indobert"], errors="coerce").fillna(0)
+        view = view.assign(_domain_hits=domain_hits, _confidence=confidence).sort_values(
+            ["_domain_hits", "_confidence"], ascending=[False, False], kind="mergesort"
+        )
     display_table(view.head(limit)[["text", "periode", "polarity", "prediksi_indobert", "confidence_indobert"]], height=400)
 
 with t3:
